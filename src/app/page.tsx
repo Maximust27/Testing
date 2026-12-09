@@ -2,7 +2,7 @@ import Image from "next/image";
 import { profile, nav, projects, skills, experience } from "@/content/portfolio";
 import { ProjectIndex } from "@/components/project-index";
 import { MotionSystem, RibbonSection } from "@/components/motion-system";
-import { EngineeringCore } from "@/components/engineering-core";
+import { EngineeringGrid } from "@/components/engineering-core";
 import { ContactForm } from "@/components/contact-form";
 import { ScatteredWordmark } from "@/components/scattered-wordmark";
 
@@ -12,8 +12,8 @@ function FeaturedMedia({index,secondary=false}:{index:0|3;secondary?:boolean}){
  const project=projects[index];
  return <a href={"#project-"+project.repo.toLowerCase()} className="featured-card" data-reveal>
   <div className="featured-collage">
-   <div className="collage-primary"><Image src={project.image} alt={project.name+" application screenshot"} fill sizes="(max-width: 760px) 44vw, 20vw" /></div>
-   <div className="collage-detail" aria-hidden="true"><Image src={project.image} alt="" fill sizes="12vw"/></div>
+   <div className="collage-primary"><Image src={project.image} alt={project.name+(index===0?" dashboard screenshot":" website screenshot")} fill unoptimized sizes="(max-width: 760px) 44vw, 24vw" /></div>
+   <span className="collage-seam" aria-hidden="true"/>
    <i className="corner c1"/><i className="corner c2"/><i className="corner c3"/><i className="corner c4"/>
   </div>
   <span className="micro featured-caption">{project.name}<br/>{secondary?"CONTENT AND WEB ENGINEERING":"SYSTEMS BUILT WITH INTENTION"}</span>
@@ -31,7 +31,7 @@ export default function Home(){
   <MotionSystem/>
   <a className="skip-link" href="#about">Skip to content</a>
   <section className="hero" aria-labelledby="hero-title">
-   <div className="hero-media" aria-hidden="true"><Image className="hero-image" src="/images/portrait.webp" alt="" fill preload sizes="100vw"/><div className="hero-shade"/></div>
+   <div className="hero-media" aria-hidden="true"><Image className="hero-image" src="/images/portrait.webp" alt="" fill preload unoptimized sizes="100vw"/><div className="hero-shade"/></div>
    <header className="hero-header"><a className="brand" href="#home" aria-label="Pradipa D Ahnaf, home">{profile.name}</a><nav aria-label="Main navigation">{nav.map(([label,href])=><a key={href} href={href}>{label}</a>)}</nav></header>
    <h1 id="hero-title" className="hero-headline"><span className="hero-line"><span>Building</span></span><span className="hero-line"><span>digital systems</span></span><span className="hero-line"><span>that matter.</span></span></h1>
    <p className="hero-secondary"><span className="hero-line"><span>Turning</span></span><span className="hero-line"><span>complexity</span></span><span className="hero-line"><span>into clarity.</span></span></p>
@@ -50,14 +50,9 @@ export default function Home(){
   <RibbonSection/>
 
   <section className="engineering" id="engineering" aria-labelledby="engineering-title">
-   <div className="engineering-bg" aria-hidden="true"><Image src="/images/portrait.webp" alt="" fill sizes="100vw"/><div/></div>
+   <div className="engineering-bg" aria-hidden="true"><Image src="/images/portrait.webp" alt="" fill unoptimized sizes="100vw"/><div/></div>
    <div className="engineering-top"><div data-reveal><Marks/><h2 className="section-heading" id="engineering-title">Inside the<br/>engineering process</h2><a href="#skills" className="bracket-link">[ Explore stack ]</a></div><p className="micro engineering-note" data-reveal>From frontend interfaces to backend logic, data and development workflows. A focus on the systems beneath the experience.</p></div>
-   <div id="skills" className="skill-grid">
-    {skills.map((skill,index)=><article key={skill.name} className="skill-card" data-reveal>
-     <div className="skill-art">{index===3?<EngineeringCore/>:<AbstractArt kind={index}/>}<span className="art-marks" aria-hidden="true"><i/><i/></span></div>
-     <div className="skill-label"><Marks/><div><h3>{skill.name}</h3><p>{skill.stack}</p></div></div>
-    </article>)}
-   </div>
+   <EngineeringGrid artwork={[<AbstractArt key="frontend" kind={0}/>,<AbstractArt key="backend" kind={1}/>,<AbstractArt key="data" kind={2}/>]}/>
   </section>
 
   <section id="experience" className="editorial experience-section" aria-labelledby="experience-title">
@@ -66,7 +61,7 @@ export default function Home(){
   </section>
 
   <footer id="contact" className="contact" aria-labelledby="contact-title">
-   <div className="contact-main"><div data-reveal><h2 className="section-heading" id="contact-title">Let's build<br/>something meaningful.</h2><p className="editorial-copy contact-copy">Open to professional opportunities and meaningful collaborations. Let's turn complex ideas into useful digital solutions.</p><a className="bracket-link" href={"mailto:"+profile.email}>[ Email me ↗ ]</a></div>
+   <div className="contact-main"><div data-reveal><h2 className="section-heading" id="contact-title">Let&apos;s build<br/>something meaningful.</h2><p className="editorial-copy contact-copy">Open to professional opportunities and meaningful collaborations. Let&apos;s turn complex ideas into useful digital solutions.</p><a className="bracket-link" href={"mailto:"+profile.email}>[ Email me ↗ ]</a></div>
    <div className="contact-right" data-reveal><ContactForm/><div className="footer-nav"><div>{[["Home","#home"],...nav].map(([label,href])=><a key={href} href={href}>[ {label} ]</a>)}</div><div>{skills.map(s=><a key={s.name} href="#skills">[ {s.name} ]</a>)}</div><div><a href={profile.github} target="_blank" rel="noreferrer">[ GitHub ↗ ]</a><a href={profile.linkedin} target="_blank" rel="noreferrer">[ LinkedIn ↗ ]</a><a href={profile.cv} target="_blank" rel="noreferrer">[ CV ↗ ]</a></div></div></div></div>
    <ScatteredWordmark/>
   </footer>

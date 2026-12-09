@@ -9,6 +9,10 @@ test("all chapters, local media, project selection and anchors",async({page},tes
  await expect(page.locator(".hero-image")).toHaveJSProperty("complete",true);
  expect(await page.locator(".hero-image").evaluate((img:HTMLImageElement)=>img.naturalWidth)).toBeGreaterThan(0);
  await expect(page.locator(".project-row")).toHaveCount(5);
+ await expect(page.locator(".featured-card .collage-primary img")).toHaveCount(2);
+ await expect(page.locator(".featured-card .collage-seam")).toHaveCount(2);
+ await expect(page.getByRole("heading",{name:"Problem",exact:true})).toBeVisible();
+ await expect(page.getByRole("heading",{name:"Solution",exact:true})).toBeVisible();
  const nav=page.getByRole("navigation",{name:"Main navigation"});
  await nav.getByRole("link",{name:"Projects",exact:true}).click();
  await expect(page).toHaveURL(/#projects$/);
@@ -46,6 +50,42 @@ test("reduced motion retains static artwork and no loader",async({page})=>{
  await page.goto("/#engineering");
  await expect(page.locator(".splash")).toBeHidden();
  await expect(page.locator(".core-fallback")).toBeVisible();
- await expect(page.locator(".engineering-core canvas")).toHaveCount(0);
+ await expect(page.locator(".tile-live canvas")).toHaveCount(0);
  await expect(page.locator(".ribbon-pause")).toBeHidden();
+});
+
+test.describe("interactive revision",()=>{
+ test.use({reducedMotion:"no-preference"});
+ test("desktop pins and traverses all five projects in both directions",async({page})=>{
+  test.skip((page.viewportSize()?.width??0)<900||(page.viewportSize()?.height??0)<640,"Compact layouts use accessible row selection.");
+  await page.goto("/#projects");
+  const section=page.locator("#projects");
+  await expect(section).toHaveAttribute("data-work-pinned","true");
+  await expect(section).toHaveAttribute("data-work-end",/^[0-9.]+$/);
+  async function go(index:number){
+   await section.evaluate((el,i)=>{
+    const element=el as HTMLElement;
+    const start=Number(element.dataset.workStart),end=Number(element.dataset.workEnd);
+    window.scrollTo({top:start+(end-start)*(i-.5)/5,behavior:"instant"});
+   },index);
+   await expect(section).toHaveAttribute("data-active-project",String(index));
+   await expect(page.locator(".project-row.is-active")).toHaveCount(1);
+  }
+  for(const i of [1,2,3,4,5,4,3,2,1])await go(i);
+  await page.getByRole("button",{name:/M-Natsir/}).click();
+  await expect(section).toHaveAttribute("data-active-project","4");
+  await section.evaluate(el=>window.scrollTo({top:Number((el as HTMLElement).dataset.workEnd)+100,behavior:"instant"}));
+  await expect(section).toHaveAttribute("data-active-project","5");
+ });
+ test("all four engineering artworks are selectable with a single canvas at most",async({page})=>{
+  await page.goto("/#engineering");
+  for(const name of ["Frontend","Backend","Data & systems","Engineering workflow"]){
+   const button=page.getByRole("button",{name:"Explore "+name+" interactive artwork",exact:true});
+   await button.click();
+   await expect(button).toHaveAttribute("aria-pressed","true");
+   expect(await page.locator(".tile-live canvas").count()).toBeLessThanOrEqual(1);
+  }
+  await page.locator("#contact").scrollIntoViewIfNeeded();
+  await expect(page.locator("#contact")).toBeVisible();
+ });
 });

@@ -40,3 +40,10 @@ All five project images are copied into this branch from Maximust27/Maximust27.g
 Check desktop 1440×900, 1920×1080, tablet 768×1024, mobile 390×844 and 320×568. Verify hero composition, sections, five previews and repo links, mouse/keyboard/touch, hash navigation, back button, reduced motion, ribbon pause, WebGL fallback, form validation and mocked delivery, no horizontal overflow, accessibility, and footer settling/cropping. Inspect the original reference beside the local result. Pixel-perfect matching is not claimed; photo and content differ. Build and browser QA have not been executed locally in the isolated authoring environment; the CI workflow runs lint, typecheck, build, and Chromium smoke tests. Main stays untouched.
 
 The default public language is English in this new test repo; prior multilingual system is not carried over without explicit design direction.
+
+## Visual revision — December 9
+
+- Portrait re-exported from the 1672×941 generated original at WebP quality 94 with mild sharpening; use native image bytes, not Next image recompression. Project PNG/WebP files remain genuine source screenshots. The split feature uses one continuous image and a black seam. Flowmerce uses its real dashboard; M-Natsir uses the verified public website screenshot (an admin-dashboard screenshot was not found in the supplied asset sources).
+- Selected Work is a five-step GSAP ScrollTrigger pinned chapter on desktop/tall tablets. Scroll in either direction; clicking a project row seeks its step. Compact screens and reduced-motion users retain direct selection without pinning. Challenge/solution copy is concise and tied to existing project functionality.
+- All four engineering artworks respond to pointer, touch selection and keyboard. A single lazy Three.js renderer moves between the active tiles, pauses when offscreen, and preserves static fallback art. The footer retains its scattered design with a shorter, lighter settling animation; Lenis no longer excludes the entire contact form from smooth scrolling.
+- Run the existing checks and local visual audit. Browser scroll performance and image fidelity still require device-specific verification.

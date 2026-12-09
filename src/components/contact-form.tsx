@@ -26,7 +26,7 @@ export function ContactForm(){
   }catch{setStatus("error");}
   finally{window.clearTimeout(timeout);locked.current=false;}
  }
- return <form className="contact-form" action={endpoint} method="POST" onSubmit={submit} aria-label="Send a message" data-lenis-prevent>
+ return <form className="contact-form" action={endpoint} method="POST" onSubmit={submit} aria-label="Send a message">
   <div className="contact-form-top"><span className="micro">[ Contact me ]</span><span className="micro">01 / 03</span></div>
   <div className="contact-fields"><label>Your name<input name="name" autoComplete="name" required maxLength={100}/></label><label>Email address<input name="email" type="email" autoComplete="email" required maxLength={254}/></label><label className="message-field">Your message<textarea name="message" required rows={2} maxLength={3000}/></label></div>
   <div className="honeypot" aria-hidden="true"><label>Leave this empty<input name="_gotcha" tabIndex={-1} autoComplete="off"/></label></div>
