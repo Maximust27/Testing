@@ -10,7 +10,7 @@ const Marks=()=> <span className="marks" aria-hidden="true"><i/><i/></span>;
 
 function FeaturedMedia({index,secondary=false}:{index:0|3;secondary?:boolean}){
  const project=projects[index];
- return <a href="#projects" className="featured-card" data-reveal>
+ return <a href={"#project-"+project.repo.toLowerCase()} className="featured-card" data-reveal>
   <div className="featured-collage">
    <div className="collage-primary"><Image src={project.image} alt={project.name+" application screenshot"} fill sizes="(max-width: 760px) 44vw, 20vw" /></div>
    <div className="collage-detail" aria-hidden="true"><Image src={project.image} alt="" fill sizes="12vw"/></div>

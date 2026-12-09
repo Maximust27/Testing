@@ -17,6 +17,8 @@ Open http://localhost:3000. This branch adds GSAP, Lenis, Motion and Three.js, s
 npm run lint
 npm run typecheck
 npm run build
+npx playwright install chromium
+npm run test:e2e
 ```
 
 ## Implementation
@@ -31,10 +33,10 @@ npm run build
 
 ## Assets
 
-All five project images are copied into this branch from Maximust27/Maximust27.github.io: `src/flowmerce/landing.webp`, `src/img2.png`, `src/img1.png`, `src/m-natsir.webp`, `src/campushub.webp`. They are actual legacy project screenshots, not fabricated UI. The portrait is an AI-edited version of the owner-supplied photograph, a compressed 768px-wide review image. Replace `public/images/portrait.webp` with the supplied 1600px export for full-quality desktop review. Review screenshot privacy and portrait likeness before launch.
+All five project images are copied into this branch from Maximust27/Maximust27.github.io: `src/flowmerce/landing.webp`, `src/img2.png`, `src/img1.png`, `src/m-natsir.webp`, `src/campushub.webp`. They are actual legacy project screenshots, not fabricated UI. The portrait is an AI-edited version of the owner-supplied photograph, optimized to 1600px-wide WebP and committed at `public/images/portrait.webp`. Review screenshot privacy and portrait likeness before launch.
 
 ## Audit
 
-Check desktop 1440×900, 1920×1080, tablet 768×1024, mobile 390×844 and 320×568. Verify hero composition, sections, five previews and repo links, mouse/keyboard/touch, hash navigation, back button, reduced motion, ribbon pause, WebGL fallback, form validation and mocked delivery, no horizontal overflow, accessibility, and footer settling/cropping. Inspect the original reference beside the local result. Pixel-perfect matching is not claimed; photo and content differ. Build and browser QA have not been executed in the isolated authoring environment. Main stays untouched.
+Check desktop 1440×900, 1920×1080, tablet 768×1024, mobile 390×844 and 320×568. Verify hero composition, sections, five previews and repo links, mouse/keyboard/touch, hash navigation, back button, reduced motion, ribbon pause, WebGL fallback, form validation and mocked delivery, no horizontal overflow, accessibility, and footer settling/cropping. Inspect the original reference beside the local result. Pixel-perfect matching is not claimed; photo and content differ. Build and browser QA have not been executed locally in the isolated authoring environment; the CI workflow runs lint, typecheck, build, and Chromium smoke tests. Main stays untouched.
 
 The default public language is English in this new test repo; prior multilingual system is not carried over without explicit design direction.

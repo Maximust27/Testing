@@ -259,3 +259,5 @@ section[id],footer[id]{scroll-margin-top:20px}
  .ribbon-pause{display:none}
  .splash{display:none}
 }
+
+.project-row[id]{scroll-margin-top:24px}
