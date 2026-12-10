@@ -51,3 +51,12 @@ The default public language is English in this new test repo; prior multilingual
 ## Engineering art direction and wordmark refinement — December 10
 
 The engineering tiles now show concrete procedural 3D representations: desktop browser + mobile interface, server rack, stacked database storage and a Git branch/merge graph. Matching static vector artwork replaces the older abstract fallbacks. One shared WebGL renderer, no external models, limited pointer tilt and viewport-paused rendering remain in place. The header wordmark keeps Barlow Condensed, with positive tracking, intentional word spacing and a slightly smaller scale. No new packages.
+
+
+## Editorial polish experiment — feat/editorial-polish
+
+This branch is an art-direction refinement of `feat/portfolio-full` (base 448abc2), not a redesign or merge. It adds clearer hero role/CTA and secondary headline hierarchy, readable body text, tighter editorial rhythm, a minimal post-hero navigation bar with chapter/page progress, directional project masks, project progress, concise verified contribution copy, and shorter desktop scroll chapters. Row selection seeks atomically within the pin; native scroll and GSAP boundaries share the actual scroll position. Compact and reduced-motion layouts keep direct project selection.
+
+The four engineering objects now have distinct procedural motion: browser/phone separation, server module extraction, independent database layer movement, and branch/merge light packets. The existing single renderer and static fallbacks are retained. Portrait two is a new crop and grade of the same approved source, not a new photograph. The original CV folder URL remains because no direct document URL was verified. Footer composition and the five selected projects remain locked.
+
+No dependencies, public deployment, or real form submissions were added. Source contributions are based on the previously confirmed project records in Maximust27/pda-portofolio. Run lint, typecheck, production build and browser tests before accepting the branch; inspect 1440×900, 1000×720, 390×844 and 320×568 layouts. Compare against the baseline branch. No local render or frame-rate measurement is claimed.

@@ -2,7 +2,7 @@ name: Portfolio checks
 on:
   pull_request:
   push:
-    branches: [feat/portfolio-full]
+    branches: [feat/portfolio-full, feat/editorial-polish]
 permissions:
   contents: read
 jobs:

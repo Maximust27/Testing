@@ -13,6 +13,7 @@ test("all chapters, local media, project selection and anchors",async({page},tes
  await expect(page.locator(".featured-card .collage-seam")).toHaveCount(2);
  await expect(page.getByRole("heading",{name:"Problem",exact:true})).toBeVisible();
  await expect(page.getByRole("heading",{name:"Solution",exact:true})).toBeVisible();
+ await expect(page.getByRole("heading",{name:"My role",exact:true})).toBeVisible();
  const nav=page.getByRole("navigation",{name:"Main navigation"});
  await nav.getByRole("link",{name:"Projects",exact:true}).click();
  await expect(page).toHaveURL(/#projects$/);
@@ -57,7 +58,7 @@ test("reduced motion retains static artwork and no loader",async({page})=>{
 test.describe("interactive revision",()=>{
  test.use({reducedMotion:"no-preference"});
  test("desktop pins and traverses all five projects in both directions",async({page})=>{
-  test.skip((page.viewportSize()?.width??0)<900||(page.viewportSize()?.height??0)<640,"Compact layouts use accessible row selection.");
+  test.skip((page.viewportSize()?.width??0)<1000||(page.viewportSize()?.height??0)<720,"Compact layouts use accessible row selection.");
   await page.goto("/#projects");
   const section=page.locator("#projects");
   await expect(section).toHaveAttribute("data-work-pinned","true");
@@ -74,7 +75,7 @@ test.describe("interactive revision",()=>{
   for(const i of [1,2,3,4,5,4,3,2,1])await go(i);
   await page.getByRole("button",{name:/M-Natsir/}).click();
   await expect(section).toHaveAttribute("data-active-project","4");
-  // Let the Lenis row-seek finish before issuing a separate native scroll.
+  // The pinned row selection seeks immediately; check native scroll can leave the chapter.
   await expect.poll(()=>section.evaluate(el=>{const data=(el as HTMLElement).dataset;const start=Number(data.workStart),end=Number(data.workEnd);return Math.abs(window.scrollY-(start+(end-start)*.7));})).toBeLessThan(4);
   await section.evaluate(el=>window.scrollTo({top:Number((el as HTMLElement).dataset.workEnd)+100,behavior:"instant"}));
   await expect(section).toHaveAttribute("data-active-project","5");
@@ -116,4 +117,28 @@ test("engineering tiles use meaningful matching models and the wordmark has brea
   await expect(tile.locator('[data-artwork="'+model+'"]')).toBeVisible();
  }
  await expect(page.locator(".tile-live canvas")).toHaveCount(0);
+});
+
+
+test("editorial polish preserves clear hero identity and accessible chapter navigation",async({page})=>{
+ await page.goto("/");
+ await expect(page.locator(".hero-profession")).toHaveText("Full-stack software engineer");
+ await expect(page.getByRole("link",{name:/explore my work/i})).toBeVisible();
+ await expect(page.getByRole("navigation",{name:"Quick navigation"})).toBeHidden();
+ await page.locator("#experience").scrollIntoViewIfNeeded();
+ const quick=page.getByRole("navigation",{name:"Quick navigation"});
+ await expect(quick).toBeVisible();
+ await expect(quick.locator(".floating-current")).toContainText("Experience");
+ if((page.viewportSize()?.width??0)<761){await quick.locator("summary").click();await quick.getByRole("link",{name:"Contact",exact:true}).last().click();}
+ else await quick.getByRole("link",{name:"Contact",exact:true}).first().click();
+ await expect(page).toHaveURL(/#contact$/);
+ await expect(quick.locator(".floating-current")).toContainText("Contact");
+});
+
+test("project progress reflects selection and screenshots remain in color",async({page})=>{
+ await page.goto("/#projects");
+ await page.getByRole("button",{name:/EduTalent/}).click();
+ await expect(page.getByRole("progressbar",{name:"Selected project progress"})).toHaveAttribute("aria-valuenow","3");
+ await expect(page.getByRole("img",{name:"EduTalent application screenshot"})).toHaveCSS("filter","none");
+ await expect(page.locator(".work-role")).toContainText("Full-stack developer");
 });

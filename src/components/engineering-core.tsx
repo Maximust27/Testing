@@ -51,8 +51,10 @@ export function EngineeringGrid(){
   let renderer:Three.WebGLRenderer|null=null;
   let scene:Three.Scene|null=null,camera:Three.PerspectiveCamera|null=null;
   let models:Three.Group[]=[];
+  let animateDetail:ReturnType<typeof buildEngineeringModels>["animateDetail"]|undefined;
   let disposeGL:(()=>void)|undefined;
-  let targetX=0,targetY=0,elapsed=0,last=0,interactiveUntil=0;
+  let targetX=0,targetY=0,elapsed=0,last=0,interactiveUntil=0,engagement=0;
+  let pointerInside=false;
 
   function clearReady(){buttons.forEach(button=>{delete button.dataset.webgl;});}
   function render(){
@@ -81,7 +83,10 @@ export function EngineeringGrid(){
    model.rotation.x+=(pose[0]+targetY*.38+Math.sin(elapsed*.8)*.06-model.rotation.x)*easing;
    model.rotation.y+=(pose[1]+targetX*.52+Math.sin(elapsed*.65)*.12-model.rotation.y)*easing;
    model.rotation.z+=(pose[2]+Math.sin(elapsed*.7)*.022-model.rotation.z)*easing;
-   model.position.y=Math.sin(elapsed*1.25)*.045;
+   model.position.y=Math.sin(elapsed*1.25)*.035;
+   const amount=pointerInside||now<interactiveUntil?1:0;
+   engagement+=(amount-engagement)*easing;
+   animateDetail?.(selected,elapsed,engagement,easing,targetX,targetY);
    render();
   }
   function sync(){
@@ -112,13 +117,16 @@ export function EngineeringGrid(){
     renderer=new T.WebGLRenderer({alpha:false,antialias:true,powerPreference:"low-power"});
     const gl=renderer;
     gl.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
+    gl.outputColorSpace=T.SRGBColorSpace;
+    gl.toneMapping=T.ACESFilmicToneMapping;
+    gl.toneMappingExposure=1.05;
     gl.domElement.setAttribute("aria-hidden","true");
     scene=new T.Scene();
     camera=new T.PerspectiveCamera(39,1,.1,40);camera.position.set(0,0,6.2);
-    const ambient=new T.HemisphereLight(0xffffff,0x626a65,2.0);scene.add(ambient);
-    const key=new T.DirectionalLight(0xffffff,2.15);key.position.set(-3,5,6);scene.add(key);
+    const ambient=new T.HemisphereLight(0xffffff,0x626a65,1.55);scene.add(ambient);
+    const key=new T.DirectionalLight(0xffffff,2.35);key.position.set(-3,5,6);scene.add(key);
     const rim=new T.DirectionalLight(0xd6dfd9,1.25);rim.position.set(4,2,-4);scene.add(rim);
-    models=buildEngineeringModels(T);scene.add(...models);
+    const objects=buildEngineeringModels(T);models=objects.models;animateDetail=objects.animateDetail;scene.add(...models);
     const onLost=(event:Event)=>{event.preventDefault();lost=true;clearReady();sync();};
     const onRestored=()=>{lost=false;attach();};
     gl.domElement.addEventListener("webglcontextlost",onLost);
@@ -148,7 +156,7 @@ export function EngineeringGrid(){
   function select(index:number){
    if(index<0||index>=buttons.length)return;
    if(selected!==index){
-    selected=index;targetX=0;targetY=0;
+    selected=index;targetX=0;targetY=0;pointerInside=false;engagement=0;
     elapsed=0;
     last=0;
     attach();
@@ -160,9 +168,9 @@ export function EngineeringGrid(){
    move:(index,x,y)=>{
     if(selected!==index)select(index);
     if(media.matches)return;
-    targetX=x;targetY=y;interactiveUntil=performance.now()+500;
+    targetX=x;targetY=y;pointerInside=true;interactiveUntil=performance.now()+500;
    },
-   leave:()=>{targetX=0;targetY=0;},
+   leave:()=>{targetX=0;targetY=0;pointerInside=false;interactiveUntil=0;},
    nudge:(x,y)=>{
     if(media.matches)return;
     targetX=Math.max(-1,Math.min(1,targetX+x));

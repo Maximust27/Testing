@@ -12,7 +12,7 @@ export function MotionSystem(){
   const mm=gsap.matchMedia();
   mm.add("(prefers-reduced-motion: no-preference)",()=>{
    const fine=window.matchMedia("(pointer: fine)").matches;
-   const lenis=fine?new Lenis({autoRaf:false,duration:.95,smoothWheel:true,syncTouch:false,anchors:true,allowNestedScroll:false,prevent:node=>node instanceof HTMLTextAreaElement&&node.scrollHeight>node.clientHeight+1}):null;
+   const lenis=fine?new Lenis({autoRaf:false,duration:.85,smoothWheel:true,syncTouch:false,anchors:true,allowNestedScroll:false,prevent:node=>node instanceof HTMLElement&&node.scrollHeight>node.clientHeight+1&&(node instanceof HTMLTextAreaElement||node.matches(".case-detail > div"))}):null;
    const tick=(time:number)=>lenis?.raf(time*1000);
    if(lenis){setPortfolioLenis(lenis);lenis.on("scroll",ScrollTrigger.update);gsap.ticker.add(tick);gsap.ticker.lagSmoothing(0);document.documentElement.classList.add("has-smooth-scroll");}
    const ctx=gsap.context(()=>{
@@ -25,18 +25,18 @@ export function MotionSystem(){
      const overlay=splash.current;
      gsap.set(overlay,{visibility:"visible",opacity:1,yPercent:0});
      heroTimeline.fromTo(overlay.querySelector(".splash-brand"),{yPercent:115,opacity:0},{yPercent:0,opacity:1,duration:.55},0)
-      .fromTo(overlay.querySelector(".splash-track i"),{scaleX:0},{scaleX:1,duration:.62,ease:"power2.inOut"},0)
-      .to(overlay,{yPercent:-101,duration:.72,ease:"power4.inOut",onComplete:()=>{gsap.set(overlay,{visibility:"hidden"});try{sessionStorage.setItem("pda-visited","1");}catch{/* Storage is optional. */}}},.65)
-      .from(heroLines,{yPercent:110,stagger:.075,duration:.78},.93)
-      .from(".hero-header,.hero-mark,.hero-note-left,.hero-note-right,.hero-description",{opacity:0,y:10,duration:.55,stagger:.055},1.05);
+      .fromTo(overlay.querySelector(".splash-track i"),{scaleX:0},{scaleX:1,duration:.52,ease:"power2.inOut"},0)
+      .to(overlay,{yPercent:-101,duration:.64,ease:"power4.inOut",onComplete:()=>{gsap.set(overlay,{visibility:"hidden"});try{sessionStorage.setItem("pda-visited","1");}catch{/* Storage is optional. */}}},.56)
+      .from(heroLines,{yPercent:110,stagger:.065,duration:.72},.83)
+      .from(".hero-header,.hero-mark,.hero-note-left,.hero-note-right,.hero-description",{opacity:0,y:10,duration:.50,stagger:.045},.96);
     }else if(atTop){heroTimeline.from(heroLines,{yPercent:108,duration:.7,stagger:.055},0);}
     gsap.to(".hero-media",{yPercent:3,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
     gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach(el=>{
-     gsap.from(el,{opacity:0,y:22,duration:.75,ease:"power2.out",scrollTrigger:{trigger:el,start:"top 93%",once:true}});
+     gsap.from(el,{opacity:0,y:16,duration:.60,ease:"power2.out",scrollTrigger:{trigger:el,start:"top 93%",once:true}});
     });
     gsap.to(".engineering-bg",{yPercent:3,ease:"none",scrollTrigger:{trigger:".engineering",start:"top bottom",end:"bottom top",scrub:true}});
     // Static rotated glyphs keep their art direction; animate only short translations.
-    gsap.from(".glyph-drop",{y:-48,opacity:0,stagger:.028,duration:.52,ease:"power2.out",clearProps:"transform,opacity",scrollTrigger:{trigger:".wordmark-art",start:"top 98%",once:true}});
+    gsap.from(".glyph-drop",{y:(i:number)=>-35-(i%4)*16,opacity:0,stagger:.032,duration:.64,ease:"back.out(1.08)",clearProps:"transform,opacity",scrollTrigger:{trigger:".wordmark-art",start:"top 98%",once:true}});
    });
    const raf=requestAnimationFrame(()=>ScrollTrigger.refresh());
    let mounted=true;
