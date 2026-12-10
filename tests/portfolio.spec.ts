@@ -74,6 +74,8 @@ test.describe("interactive revision",()=>{
   for(const i of [1,2,3,4,5,4,3,2,1])await go(i);
   await page.getByRole("button",{name:/M-Natsir/}).click();
   await expect(section).toHaveAttribute("data-active-project","4");
+  // Let the Lenis row-seek finish before issuing a separate native scroll.
+  await expect.poll(()=>section.evaluate(el=>{const data=(el as HTMLElement).dataset;const start=Number(data.workStart),end=Number(data.workEnd);return Math.abs(window.scrollY-(start+(end-start)*.7));})).toBeLessThan(4);
   await section.evaluate(el=>window.scrollTo({top:Number((el as HTMLElement).dataset.workEnd)+100,behavior:"instant"}));
   await expect(section).toHaveAttribute("data-active-project","5");
  });

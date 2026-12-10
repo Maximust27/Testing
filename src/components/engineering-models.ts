@@ -134,6 +134,6 @@ export function buildEngineeringModels(T:typeof import("three")){
  // Small code/check details remain deliberately minimal and monochromatic.
  tube(flow,[v(-.79,.90,.02),v(-.93,.77,.02),v(-.79,.65,.02)],.023,pale);
  tube(flow,[v(-.65,.90,.02),v(-.51,.77,.02),v(-.65,.65,.02)],.023,pale);
- models.forEach((model,i)=>model.rotation.set(...engineeringPoses[i]));
+ models.forEach((model,i)=>{const pose=engineeringPoses[i];model.rotation.set(pose[0],pose[1],pose[2]);});
  return models;
 }
