@@ -299,3 +299,23 @@ section[id],footer[id]{scroll-margin-top:20px}
 @media(prefers-reduced-motion:reduce){
  .skill-art{cursor:default}
 }
+
+
+/* Editorial hero: the lettering inverts the actual photo beneath each glyph.
+   The isolated hero and the heading-level blend keep the reveal animation
+   and navigation independent. White is required for true RGB inversion. */
+@supports (mix-blend-mode: difference) {
+ .hero-headline,.hero-secondary {
+  color:#fff;
+  mix-blend-mode:difference;
+ }
+ .hero-secondary .hero-line:first-child {color:inherit}
+}
+@media (prefers-contrast: more), (forced-colors: active) {
+ .hero-headline,.hero-secondary {
+  mix-blend-mode:normal;
+  color:#fff;
+  text-shadow:0 1px 4px #000,0 0 2px #000;
+ }
+ .hero-secondary .hero-line:first-child {color:inherit}
+}

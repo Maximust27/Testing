@@ -89,3 +89,13 @@ test.describe("interactive revision",()=>{
   await expect(page.locator("#contact")).toBeVisible();
  });
 });
+
+
+test("hero lettering blends with its isolated portrait",async({page})=>{
+ await page.goto("/");
+ await expect(page.locator(".hero")).toHaveCSS("isolation","isolate");
+ await expect(page.locator(".hero-headline")).toHaveCSS("mix-blend-mode","difference");
+ await expect(page.locator(".hero-secondary")).toHaveCSS("mix-blend-mode","difference");
+ await expect(page.locator(".hero-secondary .hero-line").first()).toHaveCSS("color","rgb(255, 255, 255)");
+ await expect(page.locator(".hero-header")).toHaveCSS("mix-blend-mode","normal");
+});
