@@ -51,7 +51,7 @@ section[id],footer[id]{scroll-margin-top:20px}
 .hero-image{object-fit:cover;object-position:center 43%;filter:none}
 .hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.24),transparent 38%,transparent 65%,rgba(0,0,0,.07)),linear-gradient(0deg,rgba(0,0,0,.16),transparent 37%,transparent 78%,rgba(0,0,0,.16))}
 .hero-header{position:relative;z-index:3;text-align:center;padding-top:clamp(17px,1.8vw,36px)}
-.brand{display:inline-block;font-family:var(--font-condensed),Impact,"Arial Narrow",sans-serif;font-size:clamp(28px,3.2vw,60px);font-weight:700;line-height:.92;letter-spacing:-.045em}
+.brand{display:inline-block;font-family:var(--font-condensed),"Arial Narrow",Arial,sans-serif;font-size:clamp(27px,2.85vw,54px);font-weight:700;line-height:1.05;letter-spacing:.012em;word-spacing:.14em;font-kerning:normal;white-space:nowrap}
 .hero-header nav{margin-top:clamp(15px,1.35vw,28px);display:flex;align-items:center;justify-content:center;gap:clamp(17px,3.4vw,64px)}
 .hero-header nav a{font-size:clamp(10px,.72vw,13px);text-transform:uppercase;position:relative;padding:9px 0;transition:color .2s}
 .hero-header nav a:hover{color:#c0cec6}
@@ -190,7 +190,7 @@ section[id],footer[id]{scroll-margin-top:20px}
  .hero-image{object-position:51% center}
  .hero-shade{background:linear-gradient(180deg,#05090988,transparent 37%,transparent 61%,#050909b0)}
  .hero-header{padding-top:24px}
- .brand{font-size:36px}
+ .brand{font-size:clamp(29px,8vw,36px)}
  .hero-header nav{gap:clamp(12px,4.4vw,31px);margin-top:13px}
  .hero-header nav a{font-size:10px;padding:10px 0}
  .hero-header nav a+a:before{width:3px;height:3px;top:calc(50% - 1.5px);left:calc(clamp(12px,4.4vw,31px)/-2 - 1.5px)}
@@ -319,3 +319,7 @@ section[id],footer[id]{scroll-margin-top:20px}
  }
  .hero-secondary .hero-line:first-child {color:inherit}
 }
+
+/* Keep the editorial signature unobstructed: it sits near the edge of each engineering object. */
+.skill-art .art-marks{inset:auto 0 8% 0;mix-blend-mode:difference;opacity:.9}
+.skill-art .art-marks i{width:5px;height:5px}

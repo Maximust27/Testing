@@ -99,3 +99,19 @@ test("hero lettering blends with its isolated portrait",async({page})=>{
  await expect(page.locator(".hero-secondary .hero-line").first()).toHaveCSS("color","rgb(255, 255, 255)");
  await expect(page.locator(".hero-header")).toHaveCSS("mix-blend-mode","normal");
 });
+
+
+test("engineering tiles use meaningful matching models and the wordmark has breathing room",async({page})=>{
+ await page.goto("/");
+ const brand=page.locator(".hero-header .brand");
+ await expect(brand).toHaveText("Pradipa D Ahnaf");
+ expect(await brand.evaluate(el=>parseFloat(getComputedStyle(el).wordSpacing))).toBeGreaterThan(0);
+ expect(await brand.evaluate(el=>parseFloat(getComputedStyle(el).letterSpacing))).toBeGreaterThan(0);
+ const models=["responsive-interface","server-rack","database-stack","git-workflow"];
+ for(const model of models){
+  const tile=page.locator('[data-engineering-model="'+model+'"]');
+  await expect(tile).toHaveCount(1);
+  await expect(tile.locator('[data-artwork="'+model+'"]')).toBeVisible();
+ }
+ await expect(page.locator(".tile-live canvas")).toHaveCount(0);
+});

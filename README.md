@@ -47,3 +47,7 @@ The default public language is English in this new test repo; prior multilingual
 - Selected Work is a five-step GSAP ScrollTrigger pinned chapter on desktop/tall tablets. Scroll in either direction; clicking a project row seeks its step. Compact screens and reduced-motion users retain direct selection without pinning. Challenge/solution copy is concise and tied to existing project functionality.
 - All four engineering artworks respond to pointer, touch selection and keyboard. A single lazy Three.js renderer moves between the active tiles, pauses when offscreen, and preserves static fallback art. The footer retains its scattered design with a shorter, lighter settling animation; Lenis no longer excludes the entire contact form from smooth scrolling.
 - Run the existing checks and local visual audit. Browser scroll performance and image fidelity still require device-specific verification.
+
+## Engineering art direction and wordmark refinement — December 10
+
+The engineering tiles now show concrete procedural 3D representations: desktop browser + mobile interface, server rack, stacked database storage and a Git branch/merge graph. Matching static vector artwork replaces the older abstract fallbacks. One shared WebGL renderer, no external models, limited pointer tilt and viewport-paused rendering remain in place. The header wordmark keeps Barlow Condensed, with positive tracking, intentional word spacing and a slightly smaller scale. No new packages.
