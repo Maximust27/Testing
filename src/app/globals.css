@@ -412,7 +412,25 @@ section[id],footer[id],#skills{scroll-margin-top:76px}
 .copyright{font-size:clamp(9px,.7vw,12px)}
 .splash-brand{letter-spacing:.012em;word-spacing:.14em}
 .floating-nav{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:60;width:min(calc(100% - 36px),780px);background:#0b0c0b;border:1px solid #505450;color:var(--foreground);box-shadow:0 7px 25px #0003;line-height:1.1}
-.floating-nav[hidden]{display:none!important}
+/* Keep the shell mounted so both entrance and exit can interpolate.
+   Inert and pointer-events protect the hidden controls during fade-out. */
+.floating-nav{
+ opacity:0;
+ visibility:hidden;
+ pointer-events:none;
+ transform:translate3d(-50%,-14px,0);
+ transition:opacity .28s cubic-bezier(.22,1,.36,1),transform .32s cubic-bezier(.22,1,.36,1),visibility 0s linear .32s;
+}
+.floating-nav[data-visible="true"]{
+ opacity:1;
+ visibility:visible;
+ pointer-events:auto;
+ transform:translate3d(-50%,0,0);
+ transition:opacity .36s cubic-bezier(.22,1,.36,1),transform .42s cubic-bezier(.22,1,.36,1),visibility 0s linear 0s;
+}
+@media(prefers-reduced-motion:reduce){
+ .floating-nav,.floating-nav[data-visible="true"]{transition:none!important;transform:translateX(-50%)}
+}
 .floating-main{display:flex;align-items:center;gap:20px;padding:9px 14px;min-height:44px}
 .floating-brand{display:flex;align-items:center;gap:8px;font-family:var(--font-condensed),Arial,sans-serif;font-weight:700;letter-spacing:.045em;font-size:20px;white-space:nowrap}
 .floating-brand span{font-family:Arial,sans-serif;font-size:12px;letter-spacing:1px}

@@ -144,3 +144,31 @@ test("project progress reflects selection and screenshots remain in color",async
  await expect(page.getByRole("img",{name:"EduTalent application screenshot"})).toHaveCSS("filter","none");
  await expect(page.locator(".work-role")).toContainText("Full-stack developer");
 });
+
+
+test.describe("floating navigation motion",()=>{
+ test.use({reducedMotion:"no-preference"});
+ test("navigation fades and slides without flickering at the hero boundary",async({page})=>{
+  await page.goto("/");
+  const quick=page.locator(".floating-nav");
+  await expect(quick).toHaveAttribute("data-visible","false");
+  await expect(quick).toHaveAttribute("inert","");
+  await expect(quick).toHaveCSS("opacity","0");
+  const scrollToHeroBottom=async(bottom:number)=>{
+   await page.locator(".hero").evaluate((hero,b)=>window.scrollTo({top:window.scrollY+hero.getBoundingClientRect().bottom-b,behavior:"instant"}),bottom);
+  };
+  await scrollToHeroBottom(30);
+  await expect(quick).toHaveAttribute("data-visible","true");
+  await expect(quick).toHaveCSS("opacity","1");
+  await expect(quick).toHaveCSS("visibility","visible");
+  expect(await quick.evaluate(el=>getComputedStyle(el).transitionProperty)).toContain("opacity");
+  expect(await quick.evaluate(el=>getComputedStyle(el).transitionProperty)).toContain("transform");
+  await scrollToHeroBottom(65);
+  await expect(quick).toHaveAttribute("data-visible","true");
+  await scrollToHeroBottom(100);
+  await expect(quick).toHaveAttribute("data-visible","false");
+  await expect(quick).toHaveAttribute("inert","");
+  await expect(quick).toHaveCSS("opacity","0");
+  await expect(quick).toHaveCSS("visibility","hidden");
+ });
+});
