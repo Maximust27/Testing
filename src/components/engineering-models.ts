@@ -175,8 +175,8 @@ export function buildEngineeringModels(T:typeof import("three")){
   }else{
    packets.forEach((packet,i)=>{
     const path=i===0?mainPath:branchPath;
-    path.getPointAt((time*.28+i*.37)%1,sample);
-    packet.position.set(sample.x,sample.y,sample.z+.13);
+    const point=path.getPointAt((time*.28+i*.37)%1,sample);
+    packet.position.set(point.x,point.y,point.z+.13);
     packet.scale.setScalar(.66+engagement*.45);
    });
   }

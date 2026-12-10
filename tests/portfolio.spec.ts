@@ -79,6 +79,8 @@ test.describe("interactive revision",()=>{
   await expect.poll(()=>section.evaluate(el=>{const data=(el as HTMLElement).dataset;const start=Number(data.workStart),end=Number(data.workEnd);return Math.abs(window.scrollY-(start+(end-start)*.7));})).toBeLessThan(4);
   await section.evaluate(el=>window.scrollTo({top:Number((el as HTMLElement).dataset.workEnd)+100,behavior:"instant"}));
   await expect(section).toHaveAttribute("data-active-project","5");
+  await expect.poll(()=>section.evaluate(el=>window.scrollY-Number((el as HTMLElement).dataset.workEnd))).toBeGreaterThan(10);
+  await go(1);
  });
  test("all four engineering artworks are selectable with a single canvas at most",async({page})=>{
   await page.goto("/#engineering");
@@ -125,7 +127,7 @@ test("editorial polish preserves clear hero identity and accessible chapter navi
  await expect(page.locator(".hero-profession")).toHaveText("Full-stack software engineer");
  await expect(page.getByRole("link",{name:/explore my work/i})).toBeVisible();
  await expect(page.getByRole("navigation",{name:"Quick navigation"})).toBeHidden();
- await page.locator("#experience").scrollIntoViewIfNeeded();
+ await page.locator("#experience").evaluate(el=>el.scrollIntoView({block:"start",behavior:"instant"}));
  const quick=page.getByRole("navigation",{name:"Quick navigation"});
  await expect(quick).toBeVisible();
  await expect(quick.locator(".floating-current")).toContainText("Experience");

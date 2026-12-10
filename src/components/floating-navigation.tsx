@@ -22,7 +22,7 @@ export function FloatingNavigation(){
   let frame=0;
   function update(){
    frame=0;
-   const threshold=Math.min(130,window.innerHeight*.2);
+   const threshold=Math.min(220,window.innerHeight*.27);
    const visible=!!hero&&hero.getBoundingClientRect().bottom<52;
    let chapter=0;
    nodes.forEach((node,index)=>{if(node&&node.getBoundingClientRect().top<=threshold)chapter=index;});
@@ -30,7 +30,8 @@ export function FloatingNavigation(){
    const limit=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
    if(window.scrollY>=limit-5)chapter=chapters.length-1;
    if(progress.current)progress.current.style.transform="scaleX("+Math.min(1,Math.max(0,window.scrollY/limit))+")";
-   const keepVisible=!!root.current?.contains(document.activeElement);
+   const focused=document.activeElement;
+   const keepVisible=!!(focused&&root.current?.contains(focused)&&focused.matches(":focus-visible"));
    setState(prev=>prev.visible===(visible||keepVisible)&&prev.chapter===chapter?prev:{visible:visible||keepVisible,chapter});
    if(!visible&&!keepVisible&&menu.current)menu.current.open=false;
   }

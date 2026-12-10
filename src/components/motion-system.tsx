@@ -12,7 +12,7 @@ export function MotionSystem(){
   const mm=gsap.matchMedia();
   mm.add("(prefers-reduced-motion: no-preference)",()=>{
    const fine=window.matchMedia("(pointer: fine)").matches;
-   const lenis=fine?new Lenis({autoRaf:false,duration:.85,smoothWheel:true,syncTouch:false,anchors:true,allowNestedScroll:false,prevent:node=>node instanceof HTMLElement&&node.scrollHeight>node.clientHeight+1&&(node instanceof HTMLTextAreaElement||node.matches(".case-detail > div"))}):null;
+   const lenis=fine?new Lenis({autoRaf:false,duration:.85,smoothWheel:true,syncTouch:false,anchors:{offset:-76},allowNestedScroll:false,prevent:node=>node instanceof HTMLElement&&node.scrollHeight>node.clientHeight+1&&(node instanceof HTMLTextAreaElement||node.matches(".case-detail > div"))}):null;
    const tick=(time:number)=>lenis?.raf(time*1000);
    if(lenis){setPortfolioLenis(lenis);lenis.on("scroll",ScrollTrigger.update);gsap.ticker.add(tick);gsap.ticker.lagSmoothing(0);document.documentElement.classList.add("has-smooth-scroll");}
    const ctx=gsap.context(()=>{
